@@ -1,1 +1,134 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUSX منصة رقمية تجمع التقنية والألعاب والذكاء الاصطناعي والتعليم والبرمجة.">
+<meta name="theme-color" content="#080d1b">
+<title>NEXUSX | عالمك الرقمي</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080d1b;--panel:#111a2d;--text:#f5f7ff;--muted:#9ba9c2;--blue:#367cff;--line:#24334d}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;transition:.2s}
+body.light{--bg:#f3f6fc;--panel:#fff;--text:#10182b;--muted:#65718a;--line:#dce3ef}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--blue)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a{font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--blue)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold}
+.hero{padding:85px 7% 65px;text-align:center;background:radial-gradient(ellipse at top,#17366c 0%,var(--bg) 65%)}
+.tag{color:#76a8ff;font-size:14px}
+h1{font-size:clamp(38px,8vw,68px);margin:20px 0}
+h1 span{color:#4c8cff}
+.hero p{color:var(--muted);font-size:18px;line-height:1.9;max-width:650px;margin: auto}
+.search{max-width:600px;margin:30px auto;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px}
+.stats{display:flex;justify-content:center;gap:45px;flex-wrap:wrap;margin-top:35px;color:var(--muted)}
+.stats strong{display:block;color:var(--text);font-size:22px;margin-bottom:6px}
+section{padding:55px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.section-head h2{font-size:27px;margin:0}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:23px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.emoji{font-size:30px}
+.card h3{margin:14px 0 8px}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.card a{color:#70a5ff;font-weight:bold}
+.banner{margin:15px 6%;padding:35px;border-radius:20px;background:linear-gradient(120deg,#143b83,#17223c);text-align:center}
+.banner h2{font-size:28px}
+.banner p{color:#d0ddf8;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:35px 6%;color:var(--muted);text-align:center;line-height:2}
+.tools{display:flex;gap:8px;align-items:center}
+@media(max-width:700px){header{padding:14px 4%;flex-wrap:wrap;gap:14px}nav{order:3;width:100%;overflow:auto;padding:5px 0}nav a{white-space:nowrap}.hero{padding:65px 5%}.stats{gap:25px}section{padding:40px 5%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#">NEXUSX</a>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#technology">التقنية</a>
+<a href="#about">من نحن</a>
+</nav>
+<div class="tools">
+<button onclick="document.body.classList.toggle('light')" aria-label="تغيير المظهر">☀ / ☾</button>
+</div>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="tag">WELCOME TO THE NEXT DIGITAL WORLD</div>
+<h1>اكتشف عالمك مع <span>NEXUSX</span></h1>
+<p>منصة رقمية تجمع التقنية والألعاب والتعليم والذكاء الاصطناعي والبرمجة والتسوق في مكان واحد.</p>
+<div class="search">
+<input id="search" type="search" placeholder="ابحث عن قسم أو خدمة...">
+<button onclick="searchCards()">بحث</button>
+</div>
+<div class="stats">
+<div><strong>40+</strong> قسماً رقمياً</div>
+<div><strong>24/7</strong> عالم متصل</div>
+<div><strong>∞</strong> فرص واكتشافات</div>
+</div>
+</div>
+
+<section id="categories">
+<div class="section-head">
+<div><h2>استكشف الأقسام</h2><p>كل ما تحتاجه في منصة واحدة</p></div>
+</div>
+<div class="grid" id="cards">
+<div class="card"><div class="emoji">🎮</div><h3>عالم الألعاب</h3><p>أخبار الألعاب ومراجعاتها وأحدث الإصدارات.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">💻</div><h3>التقنية والأجهزة</h3><p>كمبيوترات ولابتوبات ومعالجات وقطع وتجميعات.</p><a href="#technology">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🤖</div><h3>الذكاء الاصطناعي</h3><p>أدوات الذكاء الاصطناعي وتطبيقاته الحديثة.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">📚</div><h3>التعليم</h3><p>مناهج وملخصات وملفات PDF واختبارات تعليمية.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">⌨️</div><h3>البرمجة والتطوير</h3><p>تعلم البرمجة وأدوات المطورين والمشاريع.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🛒</div><h3>المتجر الإلكتروني</h3><p>مساحة مخصصة للمنتجات والتقنيات والإكسسوارات.</p><a href="#about">قريباً</a></div>
+<div class="card"><div class="emoji">📱</div><h3>الهواتف والإكسسوارات</h3><p>هواتف ذكية ومقارنات ومراجعات وإكسسوارات.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🌍</div><h3>الأخبار العالمية</h3><p>متابعة الأخبار والتطورات حول العالم.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🚗</div><h3>السيارات</h3><p>أخبار السيارات ومواصفاتها وتقنياتها.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🎬</div><h3>الأفلام والمسلسلات</h3><p>عالم الترفيه والإصدارات والمراجعات.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">💼</div><h3>الوظائف والمشاريع</h3><p>فرص ومبادرات وأفكار ومشاريع جديدة.</p><a href="#about">اكتشف المزيد ←</a></div>
+<div class="card"><div class="emoji">🎨</div><h3>التصميم والخدمات</h3><p>التصميم والإبداع والخدمات الرقمية.</p><a href="#about">اكتشف المزيد ←</a></div>
+</div>
+</section>
+
+<section id="technology">
+<div class="banner">
+<h2>التكنولوجيا تصنع المستقبل</h2>
+<p>ابدأ رحلتك في عالم المعرفة والإبداع والتطوير مع NEXUSX.</p>
+<button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">استكشف المنصة</button>
+</div>
+</section>
+
+<section id="about">
+<div class="section-head"><h2>عن NEXUSX</h2></div>
+<div class="card">
+<h3>عالم واحد، إمكانيات بلا حدود</h3>
+<p>نسعى لبناء منصة رقمية تجمع المعرفة والتقنية والترفيه والخدمات في تجربة سهلة وعصرية، مع تطوير مستمر وإضافة أقسام وخدمات جديدة.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">NEXUSX</div>
+<p>منصة رقمية نحو المستقبل.</p>
+© 2026 NEXUSX — جميع الحقوق محفوظة
+</footer>
+<script>
+function searchCards(){
+const q=document.getElementById('search').value.trim().toLowerCase();
+document.querySelectorAll('#cards .card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')searchCards()});
+</script>
+</body>
+</html>
